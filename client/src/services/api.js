@@ -1,3 +1,4 @@
+
 import axios from 'axios';
 
 const API_URL = 'http://localhost:3000/api';
@@ -11,9 +12,11 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
+
     if (token) {
       config.headers['x-auth-token'] = token;
     }
+
     return config;
   },
   (error) => {
@@ -26,10 +29,10 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Token invalid or expired, clear it
       localStorage.removeItem('token');
       window.location.href = '/login';
     }
+
     return Promise.reject(error);
   }
 );
@@ -37,7 +40,12 @@ api.interceptors.response.use(
 // Authentication API calls
 export const registerUser = async (name, email, password) => {
   try {
-    const response = await api.post('/users', { name, email, password });
+    const response = await api.post('/users', {
+      name,
+      email,
+      password
+    });
+
     return response.data;
   } catch (error) {
     console.error('Error registering user:', error);
@@ -47,7 +55,11 @@ export const registerUser = async (name, email, password) => {
 
 export const loginUser = async (email, password) => {
   try {
-    const response = await api.post('/auth', { email, password });
+    const response = await api.post('/auth', {
+      email,
+      password
+    });
+
     return response.data;
   } catch (error) {
     console.error('Error logging in:', error);
@@ -55,10 +67,13 @@ export const loginUser = async (email, password) => {
   }
 };
 
-// Get all posts
-export const getPosts = async () => {
+// Get all posts or filter by category
+export const getPosts = async (category = 'All') => {
   try {
-    const response = await api.get('/posts');
+    const response = await api.get('/posts', {
+      params: category === 'All' ? {} : { category }
+    });
+
     return response.data;
   } catch (error) {
     console.error('Error fetching posts:', error);
@@ -78,9 +93,14 @@ export const getPostById = async (id) => {
 };
 
 // Create a new post
-export const createPost = async (title, body) => {
+export const createPost = async (title, body, category) => {
   try {
-    const response = await api.post('/posts', { title, body });
+    const response = await api.post('/posts', {
+      title,
+      body,
+      category
+    });
+
     return response.data;
   } catch (error) {
     console.error('Error creating post:', error);
@@ -89,9 +109,14 @@ export const createPost = async (title, body) => {
 };
 
 // Update a post
-export const updatePost = async (id, title, body) => {
+export const updatePost = async (id, title, body, category) => {
   try {
-    const response = await api.put(`/posts/${id}`, { title, body });
+    const response = await api.put(`/posts/${id}`, {
+      title,
+      body,
+      category
+    });
+
     return response.data;
   } catch (error) {
     console.error('Error updating post:', error);
