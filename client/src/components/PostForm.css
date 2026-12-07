@@ -1,3 +1,8 @@
+.post-form,
+.post-form * {
+  box-sizing: border-box;
+}
+
 .post-form {
   max-width: 800px;
   margin: 0 auto;
@@ -26,24 +31,28 @@
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
   width: 100%;
   padding: 0.75rem;
   border: 2px solid #e0e0e0;
   border-radius: 4px;
   font-size: 1rem;
   font-family: inherit;
+  background-color: white;
   transition: border-color 0.3s;
 }
 
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
   outline: none;
   border-color: #61dafb;
 }
 
 .form-group input.input-error,
-.form-group textarea.input-error {
+.form-group textarea.input-error,
+.form-group select.input-error {
   border-color: #d32f2f;
 }
 
@@ -79,7 +88,7 @@
   transition: background-color 0.3s;
 }
 
-.submit-button:hover {
+.submit-button:hover:not(:disabled) {
   background-color: #21a1c4;
 }
 
@@ -100,7 +109,7 @@
   transition: all 0.3s;
 }
 
-.cancel-button:hover {
+.cancel-button:hover:not(:disabled) {
   border-color: #666;
   color: #282c34;
 }
@@ -108,4 +117,85 @@
 .cancel-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Markdown preview */
+.markdown-preview {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+}
+
+.markdown-preview h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #282c34;
+}
+
+.markdown-content {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #282c34;
+}
+
+.markdown-content p {
+  margin-bottom: 1rem;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 2rem;
+  margin-bottom: 1rem;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #61dafb;
+  padding-left: 1rem;
+  margin-left: 0;
+  color: #666;
+}
+
+.markdown-content pre {
+  background-color: #282c34;
+  color: white;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.markdown-content code {
+  font-family: monospace;
+}
+
+.markdown-content :not(pre) > code {
+  background-color: #e8e8e8;
+  color: #c7254e;
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+}
+
+.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #ddd;
+  padding: 0.6rem;
+  text-align: left;
+}
+
+.markdown-content th {
+  background-color: #eee;
 }

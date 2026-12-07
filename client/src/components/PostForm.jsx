@@ -1,40 +1,70 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import './PostForm.css';
 
-const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
-  // Start with the post's values when editing, or empty fields when creating
+const PostForm = ({
+  mode,
+  initialData,
+  onSubmit,
+  onCancel,
+  loading,
+}) => {
   const [formData, setFormData] = useState({
     title: initialData?.title || '',
     body: initialData?.body || '',
+    category: initialData?.category || 'Other',
   });
+
   const [errors, setErrors] = useState({});
 
-  const { title, body } = formData;
+  useEffect(() => {
+    setFormData({
+      title: initialData?.title || '',
+      body: initialData?.body || '',
+      category: initialData?.category || 'Other',
+    });
+    setErrors({});
+  }, [initialData]);
+
+  const { title, body, category } = formData;
 
   const onChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-    // Clear error for this field when user starts typing
-    if (errors[e.target.name]) {
-      setErrors({ ...errors, [e.target.name]: '' });
-    }
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setErrors((prev) => {
+      if (!prev[name]) return prev;
+      return {
+        ...prev,
+        [name]: '',
+      };
+    });
   };
 
   const validateForm = () => {
     const newErrors = {};
+    const trimmedTitle = title.trim();
+    const trimmedBody = body.trim();
 
-    if (!title.trim()) {
+    if (!trimmedTitle) {
       newErrors.title = 'Title is required';
-    } else if (title.trim().length < 3) {
+    } else if (trimmedTitle.length < 3) {
       newErrors.title = 'Title must be at least 3 characters';
     }
 
-    if (!body.trim()) {
+    if (!trimmedBody) {
       newErrors.body = 'Body is required';
-    } else if (body.trim().length < 10) {
+    } else if (trimmedBody.length < 10) {
       newErrors.body = 'Body must be at least 10 characters';
     }
 
     setErrors(newErrors);
+
     return Object.keys(newErrors).length === 0;
   };
 
@@ -45,16 +75,28 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
       return;
     }
 
-    await onSubmit(title.trim(), body.trim());
+    await onSubmit(
+      title.trim(),
+      body.trim(),
+      category
+    );
   };
+
+  const markdownBody = body.replace(
+    /<\/?[a-z][^>]*>/gi,
+    (tag) => tag.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  );
 
   return (
     <div className="post-form">
-      <h2>{mode === 'create' ? 'Create New Post' : 'Edit Post'}</h2>
+      <h2>
+        {mode === 'create' ? 'Create New Post' : 'Edit Post'}
+      </h2>
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="title">Title</label>
+
           <input
             type="text"
             id="title"
@@ -65,34 +107,78 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
             className={errors.title ? 'input-error' : ''}
             disabled={loading}
           />
-          {errors.title && <span className="field-error">{errors.title}</span>}
+
+          {errors.title && (
+            <span className="field-error">{errors.title}</span>
+          )}
         </div>
 
         <div className="form-group">
-          <label htmlFor="body">Body</label>
+          <label htmlFor="category">Category</label>
+
+          <select
+            id="category"
+            name="category"
+            value={category}
+            onChange={onChange}
+            disabled={loading}
+          >
+            <option value="Technology">Technology</option>
+            <option value="Lifestyle">Lifestyle</option>
+            <option value="Tutorial">Tutorial</option>
+            <option value="News">News</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="body">Body (Markdown supported)</label>
+
           <textarea
             id="body"
             name="body"
             value={body}
             onChange={onChange}
             placeholder="Write your post content here..."
-            rows="12"
+            rows={12}
             className={errors.body ? 'input-error' : ''}
             disabled={loading}
           />
-          {errors.body && <span className="field-error">{errors.body}</span>}
+
+          {errors.body && (
+            <span className="field-error">{errors.body}</span>
+          )}
+        </div>
+
+        <div className="markdown-preview">
+          <h3>Markdown Preview</h3>
+
+          <div className="markdown-content">
+            {body.trim() ? (
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {markdownBody}
+              </ReactMarkdown>
+            ) : (
+              <p>Your formatted post will appear here.</p>
+            )}
+          </div>
         </div>
 
         <div className="form-actions">
-          <button type="submit" className="submit-button" disabled={loading}>
+          <button
+            type="submit"
+            className="submit-button"
+            disabled={loading}
+          >
             {loading
               ? mode === 'create'
                 ? 'Creating...'
                 : 'Saving...'
               : mode === 'create'
-              ? 'Create Post'
-              : 'Save Changes'}
+                ? 'Create Post'
+                : 'Save Changes'}
           </button>
+
           <button
             type="button"
             onClick={onCancel}

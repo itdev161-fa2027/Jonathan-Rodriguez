@@ -76,6 +76,70 @@ Path: B, two normal enhancments
 
 One concern is making sure older posts that were created before categories were added continue to display correctly. I think the best way to handle this will be by providing a  fallback category of sorts for older posts. I also want to make sure the markdown preview and published post display formatting consistently all the time. 
 
+
+
+### Milestone 2: Progress
+
+**Task status:**
+
+Review the existing post model, routes, and front-end components - Done
+
+Install react-markdown and remark-gfm - Done
+
+Update PostDetail.jsx to render Markdown - Done
+
+Update PostCard.jsx to display readable previews - Done
+
+Update PostForm.jsx to include a Markdown preview - Done
+
+Add CSS styling for Markdown elements - Done
+
+Add the category field to the Post schema - Done
+
+Update the post routes to validate and filter by category - Done
+
+Update api.js to support category filtering - Done
+
+Update PostForm.jsx to include category selection - Done
+
+Update PostCard.jsx and PostDetail.jsx to display categories - Done
+
+Update Home.jsx to support category filtering - Done
+
+Test both enhancements and fix any issues - Done
+
+Test existing features including registration, login, and post creation, editing, and deletion - Done
+
+Update README and record the project demonstration video - Not started
+
+What works now:
+
+The existing blog application structure and features from previous activities are in place.
+
+The final project plan has been created and committed in the repository.
+
+The existing frontend code has been reviewed to identify the changes needed for both enhancements.
+
+Latest confirmed commit: 1e04956 Add final project plan.
+
+Changes to the plan:
+
+None. Both planned enhancements, Markdown Support and Post Categories, remain the same.
+
+Problems:
+
+Had an issue running the server because the terminal was in the wrong directory. This was resolved by navigating into my repository folder. Simple mistake
+
+Accidentally did more work than what was needed for the second milestone thinking it was the third. :P
+
+Some of the existing frontend components need to be updated to support the planned enhancements.
+
+Remaining work:
+
+Fix any remaining errors.
+
+Update the README and record the final project demonstration video.
+
 ## AI Usage
 
 **Tools:** ChatGPT
@@ -85,3 +149,4 @@ One concern is making sure older posts that were created before categories were 
 
 **How I checked the result:** 
 - I'll test it myself and then see if it works or not repetatly until satisfied
+

@@ -1,5 +1,8 @@
+
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { getPostById, deletePost } from '../services/api';
 import { AuthContext } from '../context/authContext';
 import './PostDetail.css';
@@ -21,7 +24,7 @@ const PostDetail = () => {
         setError(null);
       } catch (err) {
         setError(
-          'Failed to load post. It may not exist or the server is down.',
+          'Failed to load post. It may not exist or the server is down.'
         );
         console.error(err);
       } finally {
@@ -40,7 +43,11 @@ const PostDetail = () => {
       hour: '2-digit',
       minute: '2-digit',
     };
-    return new Date(dateString).toLocaleDateString(undefined, options);
+
+    return new Date(dateString).toLocaleDateString(
+      undefined,
+      options
+    );
   };
 
   const handleEdit = () => {
@@ -48,7 +55,11 @@ const PostDetail = () => {
   };
 
   const handleDelete = async () => {
-    if (window.confirm('Are you sure you want to delete this post? This action cannot be undone.')) {
+    if (
+      window.confirm(
+        'Are you sure you want to delete this post? This action cannot be undone.'
+      )
+    ) {
       try {
         await deletePost(id);
         navigate('/');
@@ -62,7 +73,8 @@ const PostDetail = () => {
   };
 
   // Check if current user owns the post
-  const canModify = user && post && user.id === post.user?._id;
+  const canModify =
+    user && post && user.id === post.user?._id;
 
   if (loading) {
     return <div className="container loading">Loading post...</div>;
@@ -83,31 +95,47 @@ const PostDetail = () => {
     return <div className="container error">Post not found.</div>;
   }
 
+  // Escape HTML tags so they display as text instead of being interpreted.
+  const markdownBody = post.body.replace(
+    /<\/?[a-z][^>]*>/gi,
+    (tag) => tag.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  );
+
   return (
     <div className="container">
       <button onClick={() => navigate('/')} className="back-button">
         {'\u2190'} Back to Posts
       </button>
+
       <article className="post-detail">
         <h1>{post.title}</h1>
+
         <div className="post-detail-meta">
           <span className="post-detail-author">
             By {post.user?.name || 'Unknown'}
           </span>
+
           <span className="post-detail-date">
             {formatDate(post.createDate)}
           </span>
+
+          <span className="category-label">
+            {post.category || 'Other'}
+          </span>
         </div>
-        <div className="post-detail-body">
-          {post.body.split('\n').map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+
+        <div className="post-detail-body markdown-content">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {markdownBody}
+          </ReactMarkdown>
         </div>
+
         {canModify && (
           <div className="post-actions">
             <button onClick={handleEdit} className="edit-button">
               Edit Post
             </button>
+
             <button onClick={handleDelete} className="delete-button">
               Delete Post
             </button>

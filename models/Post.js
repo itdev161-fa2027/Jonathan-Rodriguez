@@ -1,5 +1,12 @@
-// models/Post.js
 import mongoose from 'mongoose';
+
+export const POST_CATEGORIES = [
+  'Technology',
+  'Lifestyle',
+  'Tutorial',
+  'News',
+  'Other',
+];
 
 const PostSchema = new mongoose.Schema({
   user: {
@@ -15,6 +22,12 @@ const PostSchema = new mongoose.Schema({
   body: {
     type: String,
     required: true,
+    trim: true,
+  },
+  category: {
+    type: String,
+    enum: POST_CATEGORIES,
+    default: 'Other',
   },
   createDate: {
     type: Date,
@@ -23,4 +36,5 @@ const PostSchema = new mongoose.Schema({
 });
 
 const Post = mongoose.model('Post', PostSchema);
+
 export default Post;

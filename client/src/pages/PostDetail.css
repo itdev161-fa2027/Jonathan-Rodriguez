@@ -1,95 +1,168 @@
-  .post-detail {
-    background: white;
-    border-radius: 8px;
-    padding: 2rem;
-    margin-top: 1.5rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
+  .post-detail,
+.post-detail * {
+  box-sizing: border-box;
+}
 
-  .post-detail h1 {
-    color: #282c34;
-    margin: 0 0 1rem 0;
-    font-size: 2.5rem;
-    line-height: 1.2;
-  }
+.post-detail {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
 
-  .post-detail-meta {
-    display: flex;
-    gap: 1.5rem;
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 2px solid #f0f0f0;
-    color: #666;
-  }
+.post-detail h1 {
+  color: #282c34;
+  margin: 0 0 1rem 0;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
 
-  .post-detail-author {
-    font-weight: 600;
-    color: #282c34;
-  }
+.post-detail-meta {
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #f0f0f0;
+  color: #666;
+}
 
-  .post-detail-body {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #444;
-   margin-bottom: 2rem;
-  }
+.post-detail-author {
+  font-weight: 600;
+  color: #282c34;
+}
 
-  .post-detail-body p {
-    margin-bottom: 1rem;
- }
+.post-detail-body {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 2rem;
+}
 
- .post-actions {
-   display: flex;
-   gap: 1rem;
-   padding-top: 2rem;
-   border-top: 2px solid #f0f0f0;
- }
+.post-detail-body p {
+  margin-bottom: 1rem;
+}
 
- .edit-button {
-   padding: 0.75rem 1.5rem;
-   background-color: #61dafb;
-   color: #282c34;
-   border: none;
-   border-radius: 4px;
-   font-size: 1rem;
-   font-weight: 600;
-   cursor: pointer;
-   transition: background-color 0.3s;
- }
+.post-actions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 2px solid #f0f0f0;
+}
 
- .edit-button:hover {
-   background-color: #21a1c4;
- }
+.edit-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #61dafb;
+  color: #282c34;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
 
- .delete-button {
-   padding: 0.75rem 1.5rem;
-   background-color: transparent;
-   color: #d32f2f;
-   border: 2px solid #d32f2f;
-   border-radius: 4px;
-   font-size: 1rem;
-   font-weight: 600;
-   cursor: pointer;
-   transition: all 0.3s;
- }
+.edit-button:hover {
+  background-color: #21a1c4;
+}
 
- .delete-button:hover {
-   background-color: #d32f2f;
-   color: white;
-  }
+.delete-button {
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  color: #d32f2f;
+  border: 2px solid #d32f2f;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
 
-  .back-button {
-    background: none;
-    border: none;
-    color: #61dafb;
-    font-size: 1rem;
-    cursor: pointer;
-    padding: 0.5rem 0;
-    font-weight: 500;
-    transition: color 0.3s;
-  }
+.delete-button:hover {
+  background-color: #d32f2f;
+  color: white;
+}
 
-  .back-button:hover {
-    color: #21a1c4;
-    text-decoration: underline;
-  }
+.back-button {
+  background: none;
+  border: none;
+  color: #61dafb;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.back-button:hover {
+  color: #21a1c4;
+  text-decoration: underline;
+}
+
+/* Markdown formatting on the post page */
+.post-detail-body.markdown-content {
+  overflow-wrap: anywhere;
+}
+
+.post-detail-body.markdown-content h1,
+.post-detail-body.markdown-content h2,
+.post-detail-body.markdown-content h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #282c34;
+}
+
+.post-detail-body.markdown-content pre {
+  background-color: #282c34;
+  color: white;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.post-detail-body.markdown-content code {
+  font-family: monospace;
+}
+
+.post-detail-body.markdown-content :not(pre) > code {
+  background-color: #eee;
+  color: #c7254e;
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+}
+
+.post-detail-body.markdown-content blockquote {
+  border-left: 4px solid #61dafb;
+  padding-left: 1rem;
+  color: #666;
+  margin-left: 0;
+}
+
+.post-detail-body.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.post-detail-body.markdown-content th,
+.post-detail-body.markdown-content td {
+  border: 1px solid #ddd;
+  padding: 0.6rem;
+  text-align: left;
+}
+
+.post-detail-body.markdown-content th {
+  background-color: #eee;
+}
+
+/* Category label */
+.category-label {
+  display: inline-block;
+  background-color: #e8f7fc;
+  color: #217b98;
+  padding: 0.3rem 0.7rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}

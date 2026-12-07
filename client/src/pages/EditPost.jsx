@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/authContext';
@@ -9,6 +10,7 @@ const EditPost = () => {
   const { id } = useParams();
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
+
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -18,6 +20,7 @@ const EditPost = () => {
     const fetchPost = async () => {
       try {
         setLoading(true);
+
         const data = await getPostById(id);
 
         // Verify user owns the post
@@ -40,12 +43,12 @@ const EditPost = () => {
     fetchPost();
   }, [id, user]);
 
-  const handleSubmit = async (title, body) => {
+  const handleSubmit = async (title, body, category) => {
     try {
       setError(null);
       setSubmitting(true);
 
-      await updatePost(id, title, body);
+      await updatePost(id, title, body, category);
 
       // Navigate to the updated post
       navigate(`/posts/${id}`);
@@ -54,6 +57,7 @@ const EditPost = () => {
         err.response?.data?.errors?.[0]?.msg ||
         err.response?.data?.msg ||
         'Failed to update post. Please try again.';
+
       setError(errorMsg);
       setSubmitting(false);
     }
@@ -86,6 +90,7 @@ const EditPost = () => {
             {error}
           </div>
         )}
+
         <PostForm
           mode="edit"
           initialData={post}
