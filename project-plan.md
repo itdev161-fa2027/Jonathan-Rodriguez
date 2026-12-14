@@ -146,6 +146,7 @@ Update the README and record the final project demonstration video.
 
 **What I used them for:**
 - Mostly for small things like checking errors and mistakes
+- Helped with writing the updated read.me by documenting the changes made
 
 **How I checked the result:** 
 - I'll test it myself and then see if it works or not repetatly until satisfied
